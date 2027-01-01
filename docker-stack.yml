@@ -15,7 +15,7 @@ version: '3.3'
 services:
 
   cv:
-    image: ${DOCKERHUB_USERNAME}/cv:latest
+    image: ghcr.io/agosalvez/cv:latest
     restart: unless-stopped
     volumes:
       - cv-data:/app/src/data

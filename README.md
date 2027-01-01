@@ -33,7 +33,7 @@ Mantener el CV en un PDF significa reeditarlo y volver a exportarlo cada vez que
 - **SEO** — Open Graph, Twitter Card, JSON-LD, sitemap y robots.txt.
 - **Analítica sin cookies** — Umami, desactivada hasta configurarla en `src/data/analytics.ts`; los botones de contacto se miden como eventos.
 - **Exportación a PDF** — Hoja de estilos de impresión con cabecera propia.
-- **CI/CD** — Push a `main` → GitHub Actions → Docker Hub → Portainer.
+- **CI/CD** — Push a `main` → GitHub Actions → GHCR → Portainer.
 - **Sin JavaScript de cliente en el CV** — HTML estático.
 - **Self-hosted** — Servidor propio con Traefik y HTTPS.
 
@@ -199,7 +199,7 @@ Cada push a `main` dispara este flujo:
 push a main
   → GitHub Actions
     → docker build
-    → docker push → Docker Hub (magicadry/cv:latest)
+    → docker push → GHCR (ghcr.io/agosalvez/cv:latest, privada)
     → webhook → Portainer redespliega el stack
 ```
 
@@ -207,8 +207,6 @@ push a main
 
 | Secret | Para qué |
 |--------|----------|
-| `DOCKERHUB_USERNAME` | Usuario de Docker Hub |
-| `DOCKERHUB_TOKEN` | Token de acceso de Docker Hub |
 | `PORTAINER_WEBHOOK_URL` | Webhook del stack en Portainer |
 
 ---
